@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নীলিমা - প্রমোশন ভিডিও প্লেয়ার</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0A2318; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 100vh; padding: 15px; }
+        h1 { color: #E6C687; font-size: 22px; margin-bottom: 5px; text-align: center; }
+        p.subtitle { color: #4ADE80; font-size: 13px; margin-bottom: 15px; text-align: center; }
+        
+        .player-container {
+            width: 100%;
+            max-width: 360px;
+            background: #112E20;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border: 2px solid #E6C687;
+        }
+        
+        .screen {
+            width: 100%;
+            height: 480px;
+            background: #000;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            text-align: center;
+            padding: 20px;
+        }
+        .scene.active { opacity: 1; }
+
+        .scene-1 { background: radial-gradient(circle, #1a4d33 0%, #051911 100%); }
+        .scene-2 { background: linear-gradient(135deg, #0d3b22, #02110c); }
+        .scene-3 { background: radial-gradient(circle, #2e6946 0%, #0a2318 100%); }
+        .scene-4 { background: #0a2318; border: 4px solid #E6C687; }
+
+        .bottle-img {
+            width: 120px;
+            height: 220px;
+            background: linear-gradient(to bottom, #E6C687, #4ADE80, #0A2318);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0A2318;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.6);
+            animation: float 2s infinite alternate ease-in-out;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .text-overlay {
+            font-size: 20px;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            margin-top: 15px;
+        }
+        .highlight { color: #E6C687; }
+
+        .controls {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #0e261b;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #1f4532;
+            border-radius: 3px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .progress {
+            width: 0%;
+            height: 100%;
+            background: #4ADE80;
+            transition: width 0.1s linear;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            background: #E6C687;
+            color: #0A2318;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        button:active { transform: scale(0.95); }
+        button.secondary { background: #1f4532; color: #fff; }
+
+        .vo-box {
+            font-size: 13px;
+            color: #cbd5e1;
+            font-style: italic;
+            text-align: center;
+            min-height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>নীলিমা স্কিনকেয়ার</h1>
+    <p class="subtitle">প্রোমোশন ভিডিও প্রিভিউ ও প্লেয়ার</p>
+
+    <div class="player-container">
+        <div class="screen" id="screen">
+            <!-- Scene 1: Hook -->
+            <div class="scene scene-1 active" data-time="0">
+                <div class="bottle-img">নীলিমা</div>
+                <div class="text-overlay">কখনো কি ভেবেছেন আপনার স্কিনকেয়ার কতটা <span class="highlight">প্রাকৃতিক?</span></div>
+            </div>
+            <!-- Scene 2 -->
+            <div class="scene scene-2" data-time="5">
+                <div style="font-size: 50px;">🌿✨</div>
+                <div class="text-overlay">কেমিক্যাল নয়, এবার ত্বকের যত্ন হোক <span class="highlight">প্রকৃতির ছোঁয়ায়।</span></div>
+            </div>
+            <!-- Scene 3 -->
+            <div class="scene scene-3" data-time="10">
+                <div class="bottle-img" style="transform: scale(0.9);">100% Organic</div>
+                <div class="text-overlay">দীর্ঘস্থায়ী গ্লো ও <span class="highlight">ডিপ হাইড্রেশন!</span></div>
+            </div>
+            <!-- Scene 4: CTA -->
+            <div class="scene scene-4" data-time="15">
+                <div style="font-size: 30px; color: #E6C687;">🌟 Special Offer 🌟</div>
+                <div class="text-overlay" style="font-size: 18px;">আজই আপনার 'নীলিমা' সংগ্রহ করুন!</div>
+                <button style="margin-top: 15px; background: #4ADE80; color: #0A2318;" onclick="alert('অর্ডার রিকোয়েস্ট সফল হয়েছে!')">অর্ডার করুন (Shop Now)</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="progress-bar" id="progressBar" onclick="seekVideo(event)">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="vo-box" id="voText">"কখনো কি ভেবেছেন আপনার স্কিনকেয়ার কতটা প্রাকৃতিক?"</div>
+            <div class="btn-group">
+                <button id="playBtn" onclick="togglePlay()">প্লে (Play)</button>
+                <button class="secondary" onclick="restartVideo()">রিস্টার্ট</button>
+                <span id="timer" style="font-size: 13px; color: #94a3b8;">00:00 / 00:20</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isPlaying = false;
+        let currentTime = 0;
+        const totalDuration = 20; // 20 seconds
+        let timerInterval;
+
+        const voTexts = [
+            { start: 0, end: 5, text: '"কখনো কি ভেবেছেন আপনার স্কিনকেয়ার কতটা প্রাকৃতিক?"' },
+            { start: 5, end: 10, text: '"কেমিক্যাল নয়, এবার ত্বকের যত্ন হোক প্রকৃতির ছোঁয়ায়।"' },
+            { start: 10, end: 15, text: '"প্রাকৃতিক উপাদানে তৈরি 'নীলিমা' আপনার ত্বকে এনে দেবে গ্লো।"' },
+            { start: 15, end: 20, text: '"আজই আপনার 'নীলিমা' সংগ্রহ করুন। অর্ডার করুন এখনই!"' }
+        ];
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            document.getElementById('playBtn').innerText = isPlaying ? 'পজ (Pause)' : 'প্লে (Play)';
+            if (isPlaying) {
+                if (currentTime >= totalDuration) currentTime = 0;
+                timerInterval = setInterval(() => {
+                    currentTime += 0.2;
+                    if (currentTime >= totalDuration) {
+                        currentTime = totalDuration;
+                        isPlaying = false;
+                        document.getElementById('playBtn').innerText = 'প্লে (Play)';
+                        clearInterval(timerInterval);
+                    }
+                    updatePlayer();
+                }, 200);
+            } else {
+                clearInterval(timerInterval);
+            }
+        }
+
+        function restartVideo() {
+            currentTime = 0;
+            updatePlayer();
+        }
+
+        function seekVideo(e) {
+            const rect = document.getElementById('progressBar').getBoundingClientRect();
+            const pos = (e.clientX - rect.left) / rect.width;
+            currentTime = pos * totalDuration;
+            updatePlayer();
+        }
+
+        function updatePlayer() {
+            // Update progress bar
+            const percent = (currentTime / totalDuration) * 100;
+            document.getElementById('progress').style.width = percent + '%';
+
+            // Update timer text
+            let sec = Math.floor(currentTime);
+            document.getElementById('timer').innerText = `00:${sec < 10 ? '0' : ''}${sec} / 00:20`;
+
+            // Update Scenes
+            const scenes = document.querySelectorAll('.scene');
+            let activeIndex = 0;
+            if (currentTime >= 15) activeIndex = 3;
+            else if (currentTime >= 10) activeIndex = 2;
+            else if (currentTime >= 5) activeIndex = 1;
+
+            scenes.forEach((scene, index) => {
+                if (index === activeIndex) {
+                    scene.classList.add('active');
+                } else {
+                    scene.classList.remove('active');
+                }
+            });
+
+            // Update VO Text
+            const currentVo = voTexts.find(v => currentTime >= v.start && currentTime < v.end);
+            if (currentVo) {
+                document.getElementById('voText').innerText = currentVo.text;
+            }
+        }
+    </script>
+</body>
+</html>
